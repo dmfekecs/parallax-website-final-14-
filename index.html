@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Parallax Scrolling Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<!-- ===== CODE A : CSS ===== -->
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+section {
+  position: relative;
+  height: 120vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.background {
+  position: absolute;
+  top: -40%;
+  left: 0;
+  width: 100%;
+  height: 180%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+  z-index: -1;
+}
+
+.text-container {
+  max-width: 900px;
+  padding: 0 20px;
+}
+
+h1, h2, p {
+  text-shadow: 2px 2px 12px rgba(0,0,0,0.9);
+  margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<section>
+  <div class="background" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=3000&q=85');"></div>
+  <div class="text-container">
+    <h1>Parallax Scrolling</h1>
+    <p>
+      This section demonstrates a smooth parallax effect where the image
+      moves slower than the text, creating depth while scrolling.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="background" style="background-image:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=3000&q=85');"></div>
+  <div class="text-container">
+    <h2>Scrolling Experience</h2>
+    <p>
+      The background images are taller than the screen and move dynamically,
+      ensuring there are no white gaps between sections.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="background" style="background-image:url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=3000&q=85');"></div>
+  <div class="text-container">
+    <h2>Project Info</h2>
+    <p>
+      Created by <strong>Adam Fekecs</strong>.  
+      This parallax effect is coded in javascript.
+    </p>
+  </div>
+</section>
+
+<!-- ===== CODE B : JAVASCRIPT ===== -->
+<script>
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+  sections.forEach(section => {
+    const bg = section.querySelector(".background");
+    const rect = section.getBoundingClientRect();
+    const speed = 0.35;
+
+    bg.style.transform = `translateY(${rect.top * speed}px)`;
+  });
+});
+</script>
+
+</body>
+</html>
